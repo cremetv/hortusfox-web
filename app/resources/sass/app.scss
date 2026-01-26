@@ -6,7 +6,8 @@ html {
     overflow-y: hidden;
 }
 
-html, body {
+html,
+body {
     width: 100%;
     height: 100%;
     padding: 0;
@@ -37,7 +38,7 @@ h1 {
 }
 
 h2 {
-    font-size: 2.0em;
+    font-size: 2em;
     margin-bottom: 30px;
     color: rgb(200, 200, 200);
 }
@@ -213,20 +214,22 @@ h2 {
     color: rgb(120, 120, 120);
 }
 
-.form-paragraph-modal a, .modal-anchors a {
+.form-paragraph-modal a,
+.modal-anchors a {
     color: rgb(52, 105, 215);
 }
 
-.form-paragraph-modal a:hover, .modal-anchors a:hover {
+.form-paragraph-modal a:hover,
+.modal-anchors a:hover {
     color: rgb(52, 105, 215);
     text-decoration: underline;
 }
 
 .navbar-menu {
-     @media screen and (max-width: 1087px) {
+    @media screen and (max-width: 1087px) {
         max-height: calc(100vh - 3.25rem);
         overflow-y: auto;
-     }
+    }
 }
 
 .navbar-end {
@@ -243,12 +246,17 @@ h2 {
     color: rgb(250, 250, 250);
 }
 
-a.navbar-item:hover, a.navbar-item.is-active, .navbar-link:hover, .navbar-link.is-active {
-    background-color: rgba(255, 255, 255, 0.0) !important;
+a.navbar-item:hover,
+a.navbar-item.is-active,
+.navbar-link:hover,
+.navbar-link.is-active {
+    background-color: rgba(255, 255, 255, 0) !important;
     color: rgb(180, 180, 180) !important;
 }
 
-.navbar-item, .navbar-burger, .navbar-link {
+.navbar-item,
+.navbar-burger,
+.navbar-link {
     color: rgb(190, 190, 190);
 }
 
@@ -273,12 +281,14 @@ a.navbar-item:hover, a.navbar-item.is-active, .navbar-link:hover, .navbar-link.i
     background: transparent !important;
 }
 
-a.dropdown-item:hover, button.dropdown-item:hover {
+a.dropdown-item:hover,
+button.dropdown-item:hover {
     background-color: rgb(50, 50, 50);
     color: rgb(230, 230, 230);
 }
 
-.navbar-item.has-dropdown:hover .navbar-link, .navbar-item.has-dropdown.is-active .navbar-link {
+.navbar-item.has-dropdown:hover .navbar-link,
+.navbar-item.has-dropdown.is-active .navbar-link {
     background-color: rgba(58, 58, 58, 0);
 }
 
@@ -413,13 +423,18 @@ a.navbar-burger:hover {
     color: rgb(150, 150, 150);
 }
 
-.modal-card-body input, .modal-card-body select, .modal-card-body textarea, .modal-card-body table {
+.modal-card-body input,
+.modal-card-body select,
+.modal-card-body textarea,
+.modal-card-body table {
     background-color: rgb(57, 59, 63);
     color: rgb(150, 150, 150);
     border: 1px solid rgb(100, 100, 100);
 }
 
-.modal-card-body input::placeholder, .modal-card-body select::placeholder, .modal-card-body textarea::placeholder {
+.modal-card-body input::placeholder,
+.modal-card-body select::placeholder,
+.modal-card-body textarea::placeholder {
     color: rgb(250, 250, 250);
 }
 
@@ -465,7 +480,7 @@ fieldset .field {
 
 .legend-title {
     font-size: 1.2em;
-    margin-bottom: 15px !important;   
+    margin-bottom: 15px !important;
 }
 
 .notification-badge {
@@ -509,7 +524,7 @@ fieldset .field {
 }
 
 .dashboard-weather {
-    display: inline-block;
+    display: block;
     position: relative;
     top: 20px;
     float: right;
@@ -545,10 +560,6 @@ fieldset .field {
         left: -10px;
         float: unset;
     }
-}
-
-.dashboard-weather-bottom {
-
 }
 
 .locations {
@@ -610,16 +621,16 @@ fieldset .field {
 }
 
 .location > * {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 
 .location-title {
     text-align: center;
-    font-size: 2.0em;
+    font-size: 2em;
     padding-bottom: 4px;
     @media screen and (max-width: 830px) {
-        font-size: 1.0em;
+        font-size: 1em;
         padding-top: 2px;
         padding-bottom: 5px;
     }
@@ -697,7 +708,7 @@ fieldset .field {
 
 .upcoming-tasks-overview h3 {
     padding-top: 25px;
-    font-size: 2.0em;
+    font-size: 2em;
     color: rgb(150, 150, 150);
 }
 
@@ -718,7 +729,7 @@ fieldset .field {
 
 .last-added-or-authored-plants h3 {
     padding-top: 15px;
-    font-size: 2.0em;
+    font-size: 2em;
     color: rgb(150, 150, 150);
 }
 
@@ -772,14 +783,15 @@ fieldset .field {
     margin-right: 5px;
 }
 
-.sorting-control select, .sorting-control input[type=text] {
+.sorting-control select,
+.sorting-control input[type="text"] {
     color: rgb(200, 200, 200);
     background-color: rgba(50, 50, 50, 0.9);
     border: 1px solid rgb(100, 100, 100);
     margin-right: 5px;
 }
 
-.sorting-control input[type=text] {
+.sorting-control input[type="text"] {
     height: 27px;
     border-radius: 290486px;
     padding-left: 1em;
@@ -916,9 +928,6 @@ fieldset .field {
     }
 }
 
-.plant-card-title-first {
-}
-
 .plant-card-title-second {
     color: rgb(150, 150, 150);
     font-size: 0.8em;
@@ -952,7 +961,8 @@ fieldset .field {
     color: rgb(250, 250, 250);
 }
 
-.plant-card-health-state, .plant-card-options {
+.plant-card-health-state,
+.plant-card-options {
     position: absolute;
     top: 7px;
     right: 8px;
@@ -963,7 +973,8 @@ fieldset .field {
     color: rgb(200, 200, 200);
 }
 
-.plant-card-health-state svg, .plant-card-options svg {
+.plant-card-health-state svg,
+.plant-card-options svg {
     background-color: rgba(0, 0, 0, 0.5);
     padding: 5px;
     border-radius: 32%;
@@ -1021,13 +1032,13 @@ fieldset .field {
 
 .plant-list-last-edited {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
 }
 
 .plant-list-sorting {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
     padding-left: 10px;
     padding-right: 10px;
@@ -1119,19 +1130,21 @@ fieldset .field {
 
 .plant-details-title h2 {
     position: relative;
-    display: inline-block;
+    display: block;
     top: 14px;
     font-size: 1.5em;
     color: rgb(100, 100, 100);
     float: right;
 }
 
-.is-color-yes, .is-color-ok {
+.is-color-yes,
+.is-color-ok {
     color: rgb(115, 214, 103);
 }
 
-.is-color-no, .is-color-danger {
-    color: rgb(212, 67, 67)
+.is-color-no,
+.is-color-danger {
+    color: rgb(212, 67, 67);
 }
 
 .is-not-available {
@@ -1153,7 +1166,7 @@ fieldset .field {
     color: rgb(200, 200, 200);
     background-color: rgba(90, 90, 90, 0.5);
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-    font-size: 1.0em;
+    font-size: 1em;
     border: 1px solid rgb(100, 100, 100);
     border-left: 3px solid rgb(163, 122, 61);
     border-radius: 4px;
@@ -1182,7 +1195,7 @@ fieldset .field {
 
 .plant-notes-edit {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
 }
 
@@ -1247,7 +1260,10 @@ fieldset .field {
     border-radius: 4px;
 }
 
-.plant-photo-edit svg, .plant-photo-view svg, .plant-photo-share svg, .plant-photo-clear svg {
+.plant-photo-edit svg,
+.plant-photo-view svg,
+.plant-photo-share svg,
+.plant-photo-clear svg {
     color: rgb(200, 200, 200);
 }
 
@@ -1471,7 +1487,6 @@ fieldset .field {
     background-color: rgba(250, 250, 250, 0.95);
 }
 
-
 .overdue-tasks {
     position: relative;
     flex: 1;
@@ -1554,23 +1569,93 @@ fieldset .field {
 .log-content {
     max-height: 200px;
     overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, auto) 1fr;
+    grid-template-rows: auto;
+    grid-gap: 10px 5px;
+
+    @media screen and (max-width: 768px) {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: repeat(2, auto);
+        grid-gap: 5px;
+    }
 }
 
 .log-item {
     color: rgb(150, 150, 150);
-    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    grid-column: span 3;
+    grid-row-gap: 0;
+
+    @media screen and (max-width: 768px) {
+        grid-column: span 2;
+        grid-row: span 2;
+        border-bottom: 1px solid rgb(17, 17, 17);
+        padding-bottom: 5px;
+    }
+
+    .log-item-property,
+    .log-item-value,
+    .log-item-target {
+        color: #e1e1e1;
+    }
+
+    .log-item-date {
+        grid-column: 1;
+        grid-row: 1;
+
+        @media screen and (max-width: 768px) {
+            grid-column: 1;
+            grid-row: 1;
+        }
+    }
+    .log-item-user {
+        grid-column: 2;
+        grid-row: 1;
+        color: rgb(120, 215, 105);
+
+        @media screen and (max-width: 768px) {
+            grid-column: 2;
+            grid-row: 1;
+        }
+    }
+    .log-item-message {
+        grid-column: 3;
+        grid-row: 1;
+
+        @media screen and (max-width: 768px) {
+            grid-column: 1 / span 2;
+            grid-row: 2;
+        }
+    }
 }
 
 .log-item a {
     color: rgb(150, 150, 150);
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    grid-column: span 3;
+    grid-row-gap: 0;
+
+    @media screen and (max-width: 768px) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
 }
 
 .log-item a:hover {
-    color: rgb(200, 200, 200);
-}
+    color: rgb(55, 145, 243);
 
-.log-item strong {
-    
+    .log-item-date,
+    .log-item-user,
+    .log-item-property,
+    .log-item-value,
+    .log-item-target {
+        color: rgb(55, 145, 243);
+    }
 }
 
 .plant-gallery {
@@ -1620,15 +1705,19 @@ fieldset .field {
 }
 
 .plant-gallery-item-header-action {
-    display: inline-block;
+    display: block;
     float: right;
 }
 
-.plant-gallery-item-header-action svg.is-action-share, .is-action-edit, .is-action-setmain {
+.plant-gallery-item-header-action svg.is-action-share,
+.is-action-edit,
+.is-action-setmain {
     color: rgb(200, 200, 200);
 }
 
-.plant-gallery-item-header-action svg.is-action-share:hover, svg.is-action-edit:hover, svg.is-action-setmain:hover {
+.plant-gallery-item-header-action svg.is-action-share:hover,
+svg.is-action-edit:hover,
+svg.is-action-setmain:hover {
     color: rgb(220, 220, 220);
 }
 
@@ -1653,9 +1742,6 @@ fieldset .field {
 
 .plant-gallery-item-photo-overlay:hover {
     background-color: rgba(0, 0, 0, 0.5);
-}
-
-.plant-gallery-item-photo-image {
 }
 
 .plant-gallery-item-photo-overlay .plant-gallery-item-photo-image {
@@ -1841,7 +1927,7 @@ fieldset .field {
 
 .stats-item-count {
     color: rgb(250, 250, 250);
-    font-size: 2.0em;
+    font-size: 2em;
     text-align: center;
 }
 
@@ -1866,7 +1952,7 @@ fieldset .field {
 
 .plant-tags-edit {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
     @media screen and (max-width: 1087px) {
         margin-top: 20px;
@@ -1948,7 +2034,7 @@ fieldset .field {
 
 .task-header-action {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
 }
 
@@ -1961,7 +2047,7 @@ fieldset .field {
     height: 150px;
     margin-bottom: 43px;
     padding: 10px;
-    font-size: 1.0em;
+    font-size: 1em;
     color: rgb(150, 150, 150);
     overflow-y: auto;
 }
@@ -2019,7 +2105,7 @@ fieldset .field {
 
 .task-footer-action {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
 }
 
@@ -2045,7 +2131,7 @@ fieldset .field {
 
 .tasks-all-done-text {
     color: rgb(120, 215, 105);
-    font-size: 2.0em;
+    font-size: 2em;
 }
 
 .tasks-all-done-text-small {
@@ -2120,7 +2206,7 @@ fieldset .field {
 
 .inventory-item-actions {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
 }
 
@@ -2214,7 +2300,7 @@ fieldset .field {
 
 .inventory-item-author {
     position: relative;
-    display: inline-block;
+    display: block;
     float: right;
 }
 
@@ -2299,7 +2385,7 @@ fieldset .field {
 
 .calendar-view h3 {
     color: rgb(150, 150, 150);
-    font-size: 2.0em;
+    font-size: 2em;
     padding-bottom: 10px;
 }
 
@@ -2331,7 +2417,9 @@ fieldset .field {
     text-align: center;
     background-color: rgb(100, 100, 100);
     border-radius: 5px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow:
+        0 4px 8px 0 rgba(0, 0, 0, 0.2),
+        0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 .weather-header-item strong {
@@ -2395,7 +2483,7 @@ fieldset .field {
 
 .chat-message-new {
     position: relative;
-    display: inline-block;
+    display: block;
     background-color: rgb(212, 130, 67);
     border: 1px solid rgb(92, 64, 25);
     color: rgb(250, 250, 250);
@@ -2537,9 +2625,6 @@ fieldset .field {
     font-weight: bold;
 }
 
-.system-message-small-content {
-}
-
 .system-message-small-content a {
     color: rgb(135, 75, 5);
 }
@@ -2563,7 +2648,9 @@ fieldset .field {
     padding-left: 10px;
     padding-right: 10px;
     padding-bottom: 10px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow:
+        0 4px 8px 0 rgba(0, 0, 0, 0.2),
+        0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 .scroll-to-top-inner a {
@@ -2584,7 +2671,9 @@ fieldset .field {
     padding-left: 18px;
     padding-right: 18px;
     padding-bottom: 17px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow:
+        0 4px 8px 0 rgba(0, 0, 0, 0.2),
+        0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 .quickscan-inner a {
@@ -2605,7 +2694,9 @@ fieldset .field {
     padding-left: 10px;
     padding-right: 10px;
     padding-bottom: 10px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow:
+        0 4px 8px 0 rgba(0, 0, 0, 0.2),
+        0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 .quick-add-inner a {
@@ -2641,7 +2732,9 @@ fieldset .field {
     background-color: rgba(35, 35, 35);
     border-radius: 5px;
     border: 1px solid rgb(41, 41, 41);
-    box-shadow: 0 4px 8px 0 rgba(5, 5, 5, 0.9), 0 6px 20px 0 rgba(5, 5, 5, 0.9);
+    box-shadow:
+        0 4px 8px 0 rgba(5, 5, 5, 0.9),
+        0 6px 20px 0 rgba(5, 5, 5, 0.9);
 }
 
 .auth-header {
@@ -2659,7 +2752,7 @@ fieldset .field {
 .auth-header h1 {
     font-size: 2.5em;
     @media screen and (max-width: 400px) {
-        font-size: 2.0em;
+        font-size: 2em;
     }
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-weight: bold;
@@ -2683,16 +2776,18 @@ fieldset .field {
     position: relative;
 }
 
-.auth-form input[type=email], .auth-form input[type=password] {
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
 
-.auth-form input[type=email]::placeholder, .auth-form input[type=password]::placeholder {
+.auth-form input[type="email"]::placeholder,
+.auth-form input[type="password"]::placeholder {
     color: rgb(100, 100, 100);
 }
 
-.auth-form input[type=submit] {
+.auth-form input[type="submit"] {
     width: 100%;
 }
 
@@ -2739,15 +2834,17 @@ fieldset .field {
     background-color: rgba(35, 35, 35);
     border-radius: 5px;
     border: 1px solid rgb(41, 41, 41);
-    box-shadow: 0 4px 8px 0 rgba(5, 5, 5, 0.9), 0 6px 20px 0 rgba(5, 5, 5, 0.9);
+    box-shadow:
+        0 4px 8px 0 rgba(5, 5, 5, 0.9),
+        0 6px 20px 0 rgba(5, 5, 5, 0.9);
 }
 
 .reset-content h1 {
     @media screen and (max-width: 400px) {
-        font-size: 2.0em;
+        font-size: 2em;
     }
     margin-bottom: 30px;
-    line-height: 1.0;
+    line-height: 1;
 }
 
 .reset-info {
@@ -2767,16 +2864,18 @@ fieldset .field {
     position: relative;
 }
 
-.reset-form input[type=email], .reset-form input[type=password] {
+.reset-form input[type="email"],
+.reset-form input[type="password"] {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
 
-.reset-form input[type=email]::placeholder, .reset-form input[type=password]::placeholder {
+.reset-form input[type="email"]::placeholder,
+.reset-form input[type="password"]::placeholder {
     color: rgb(100, 100, 100);
 }
 
-.reset-form input[type=submit] {
+.reset-form input[type="submit"] {
     width: 100%;
 }
 
@@ -2854,11 +2953,14 @@ fieldset .field {
     margin-bottom: 10px;
 }
 
-.admin-environment label, .admin-environment span {
+.admin-environment label,
+.admin-environment span {
     color: rgb(150, 150, 150);
 }
 
-.admin-environment input, .admin-environment textarea, .admin-environment select {
+.admin-environment input,
+.admin-environment textarea,
+.admin-environment select {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
@@ -2894,12 +2996,13 @@ fieldset .field {
     color: rgb(150, 150, 150);
 }
 
-.admin-media input, .admin-backup input {
+.admin-media input,
+.admin-backup input {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
 
-.admin-media input[type=submit] {
+.admin-media input[type="submit"] {
     margin-top: 10px;
     margin-bottom: 20px;
 }
@@ -2923,11 +3026,13 @@ fieldset .field {
     margin-bottom: 15px;
 }
 
-.admin-user-account label, .admin-user-account span {
+.admin-user-account label,
+.admin-user-account span {
     color: rgb(150, 150, 150);
 }
 
-.admin-user-account input, .admin-user-account select {
+.admin-user-account input,
+.admin-user-account select {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
@@ -2993,7 +3098,8 @@ fieldset .field {
     margin-bottom: 15px;
 }
 
-.admin-location label, .admin-location span {
+.admin-location label,
+.admin-location span {
     color: rgb(150, 150, 150);
 }
 
@@ -3045,11 +3151,13 @@ fieldset .field {
     margin-bottom: 10px;
 }
 
-.admin-auth label, .admin-auth span {
+.admin-auth label,
+.admin-auth span {
     color: rgb(150, 150, 150);
 }
 
-.admin-auth input, .admin-auth textarea {
+.admin-auth input,
+.admin-auth textarea {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
@@ -3087,11 +3195,13 @@ fieldset .field {
     margin-bottom: 15px;
 }
 
-.admin-attribute-schema label, .admin-attribute-schema span {
+.admin-attribute-schema label,
+.admin-attribute-schema span {
     color: rgb(150, 150, 150);
 }
 
-.admin-attribute-schema input, .admin-attribute-schema select {
+.admin-attribute-schema input,
+.admin-attribute-schema select {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
@@ -3111,6 +3221,7 @@ fieldset .field {
 .admin-attribute-schema-actions {
     position: relative;
     display: inline-block;
+    margin-top: 20px;
 }
 
 .admin-attribute-schema-item-centered {
@@ -3119,11 +3230,6 @@ fieldset .field {
 
 .admin-attribute-schema-action-item {
     position: relative;
-}
-
-.admin-attribute-schema-actions {
-    position: relative;
-    margin-top: 20px;
 }
 
 .admin-attributes {
@@ -3148,11 +3254,13 @@ fieldset .field {
     margin-bottom: 15px;
 }
 
-.admin-bulk-command label, .admin-bulk-command span {
+.admin-bulk-command label,
+.admin-bulk-command span {
     color: rgb(150, 150, 150);
 }
 
-.admin-bulk-command input, .admin-bulk-command select {
+.admin-bulk-command input,
+.admin-bulk-command select {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
@@ -3172,6 +3280,7 @@ fieldset .field {
 .admin-bulk-command-actions {
     position: relative;
     display: inline-block;
+    margin-top: 20px;
 }
 
 .admin-bulk-command-item-centered {
@@ -3180,16 +3289,6 @@ fieldset .field {
 
 .admin-bulk-command-action-item {
     position: relative;
-}
-
-.admin-bulk-command-actions {
-    position: relative;
-    margin-top: 20px;
-}
-
-.admin-bulk-command-actions {
-    position: relative;
-    margin-top: 20px;
 }
 
 .admin-calendar-classes {
@@ -3211,7 +3310,8 @@ fieldset .field {
     margin-bottom: 15px;
 }
 
-.admin-calendar-class label, .admin-calendar-class span {
+.admin-calendar-class label,
+.admin-calendar-class span {
     color: rgb(150, 150, 150);
 }
 
@@ -3258,16 +3358,19 @@ fieldset .field {
     margin-bottom: 10px;
 }
 
-.admin-mail label, .admin-mail span {
+.admin-mail label,
+.admin-mail span {
     color: rgb(150, 150, 150);
 }
 
-.admin-mail input, .admin-mail select {
+.admin-mail input,
+.admin-mail select {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
 
-.admin-mail input:disabled, .admin-mail select:disabled {
+.admin-mail input:disabled,
+.admin-mail select:disabled {
     color: rgb(100, 100, 100);
     background-color: rgb(55, 55, 55);
 }
@@ -3282,7 +3385,8 @@ fieldset .field {
     background-color: rgb(100, 100, 100);
 }
 
-.admin-themes input, .admin-themes select {
+.admin-themes input,
+.admin-themes select {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
@@ -3334,7 +3438,8 @@ fieldset .field {
     text-align: center;
 }
 
-.admin-backup label, .admin-backup span {
+.admin-backup label,
+.admin-backup span {
     color: rgb(150, 150, 150);
 }
 
@@ -3363,11 +3468,13 @@ fieldset .field {
     text-decoration: underline;
 }
 
-.admin-weather label, .admin-weather span {
+.admin-weather label,
+.admin-weather span {
     color: rgb(150, 150, 150);
 }
 
-.admin-weather input, .admin-weather select {
+.admin-weather input,
+.admin-weather select {
     color: rgb(150, 150, 150);
     background-color: rgb(50, 50, 50);
 }
@@ -3436,9 +3543,6 @@ fieldset .field {
         height: 50px;
         font-size: 1.4em;
     }
-}
-
-.admin-info-support a:hover {
 }
 
 .admin-info-github {
