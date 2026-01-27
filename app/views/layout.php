@@ -22,6 +22,8 @@
 
 			<div id="small-system-messages"></div>
 
+			<!-- @include('dev.php') -->
+
 			<div class="container">
 				<div class="columns">
 					<div class="column is-1"></div>
@@ -37,7 +39,7 @@
 			</div>
 
 			<div class="modal" :class="{'is-active': bShowAddPlant}">
-				<div class="modal-background"></div>
+				<div class="modal-background" onclick="window.vue.bShowAddPlant = false;"></div>
 				<div class="modal-card">
 					<header class="modal-card-head is-stretched">
 						<p class="modal-card-title">{{ __('app.add_plant') }}</p>
@@ -121,7 +123,7 @@
 
 							<div class="field">
 								<div class="control">
-									<textarea class="input" name="value" id="inpEditMultilineTextValue" required></textarea>
+									<textarea class="input" name="value" id="inpEditMultilineTextValue" placeholder="" required></textarea>
 								</div>
 							</div>
 						</form>
@@ -1162,11 +1164,9 @@
 			<div class="modal" :class="{'is-active': bShowPreviewImageModal}">
 				<div class="modal-background" onclick="window.vue.bShowPreviewImageModal = false;"></div>
 
-				<div class="modal-content">
-					<p class="image">
-						<img id="preview-image-modal-img" alt="image">
-					</p>
-				</div>
+                <!-- <div class="preview-image" onclick="window.vue.bShowPreviewImageModal = false;"> -->
+                    <img id="preview-image-modal-img" alt="image" class="preview-image">
+                <!-- </div> -->
 
 				<button class="modal-close is-large" aria-label="close" onclick="window.vue.bShowPreviewImageModal = false;"></button>
 			</div>
@@ -1654,6 +1654,21 @@
 								</div>
 							</div>
 
+							<div class="field is-hidden" id="field-custom-edit-attribute-select">
+								<label class="label">{{ __('app.content') }}</label>
+								<div class="control">
+									<select class="input" name="content">
+										<option value="">- {{ __('app.select') }} -</option>
+									</select>
+								</div>
+							</div>
+
+							<div class="field is-hidden" id="field-custom-edit-attribute-multiselect">
+								<label class="label">{{ __('app.content') }}</label>
+								<div class="control multiselect-options">
+								</div>
+							</div>
+
 							<div class="field" id="plant-custom-attribute-removal-field">
 								<div class="control">
 									<a class="plant-custom-attribute-removal" href="javascript:void(0);" onclick="if (confirm('{{ __('app.confirm_remove_custom_attribute') }}')) { window.vue.removeCustomPlantAttribute(document.getElementById('edit-plant-attribute-attr').value, 'table-custom-attribute-' + document.getElementById('edit-plant-attribute-attr').value); }">{{ __('app.remove_custom_attribute') }}</a>
@@ -1689,10 +1704,22 @@
 							<div class="field">
 								<label class="label">{{ __('app.datatype') }}</label>
 								<div class="control">
-									<select class="input" name="datatype" required>
+									<select class="input" name="datatype" id="add-schema-datatype" onchange="window.vue.toggleOptionsSelector(this);" required>
 										<option value="" selected disabled>- {{ __('app.select') }} -</option>
 										@foreach (CustPlantAttrModel::$data_types as $datatype)
 											<option value="{{ $datatype }}">{{ __('app.custom_attribute_datatype_' . $datatype) }}</option>
+										@endforeach
+									</select>
+								</div>
+							</div>
+
+							<div class="field admin-options-selector" id="add-schema-options-field" style="display: none;">
+								<label class="label">{{ __('app.select_options') }}</label>
+								<div class="control">
+									<select class="input" name="options_id">
+										<option value="">- {{ __('app.select_options') }} -</option>
+										@foreach (CustAttrOptionsModel::getAll() as $option_set)
+											<option value="{{ $option_set->get('id') }}">{{ $option_set->get('name') }}</option>
 										@endforeach
 									</select>
 								</div>
@@ -1702,6 +1729,40 @@
 					<footer class="modal-card-foot is-stretched">
 						<button class="button is-success" onclick="this.innerHTML = '<i class=\'fas fa-spinner fa-spin\'></i>&nbsp;{{ __('app.loading_please_wait') }}'; document.getElementById('frmAddPlantAttributeSchema').submit();">{{ __('app.save') }}</button>
 						<button class="button" onclick="window.vue.bShowCreateNewAttributeSchema = false;">{{ __('app.close') }}</button>
+					</footer>
+				</div>
+			</div>
+
+			<div class="modal" :class="{'is-active': bShowCreateNewOptionSet}">
+				<div class="modal-background"></div>
+				<div class="modal-card">
+					<header class="modal-card-head is-stretched">
+						<p class="modal-card-title">{{ __('app.add_option_set') }}</p>
+						<button class="delete" aria-label="close" onclick="window.vue.bShowCreateNewOptionSet = false;"></button>
+					</header>
+					<section class="modal-card-body modal-anchors is-stretched">
+					<form id="frmAddOptionSet" method="POST" action="{{ url('/admin/attribute/options/add') }}">
+							@csrf
+
+							<div class="field">
+								<label class="label">{{ __('app.option_set_name') }}</label>
+								<div class="control">
+									<input type="text" class="input" name="name" placeholder="{{ __('app.option_set_name_placeholder') }}" required>
+								</div>
+							</div>
+
+							<div class="field">
+								<label class="label">{{ __('app.option_set_values') }}</label>
+								<div class="control">
+									<input type="text" class="input" name="options" placeholder="{{ __('app.option_set_values_placeholder') }}" required>
+								</div>
+								<p class="help">{{ __('app.option_set_values_help') }}</p>
+							</div>
+						</form>
+					</section>
+					<footer class="modal-card-foot is-stretched">
+						<button class="button is-success" onclick="this.innerHTML = '<i class=\'fas fa-spinner fa-spin\'></i>&nbsp;{{ __('app.loading_please_wait') }}'; document.getElementById('frmAddOptionSet').submit();">{{ __('app.save') }}</button>
+						<button class="button" onclick="window.vue.bShowCreateNewOptionSet = false;">{{ __('app.close') }}</button>
 					</footer>
 				</div>
 			</div>
@@ -2141,5 +2202,8 @@
 				@endif
 			});
 		</script>
+
+		<!-- Development Theme Reload Script -->
+		<script src="/js/dev-reload.js"></script>
 	</body>
 </html>

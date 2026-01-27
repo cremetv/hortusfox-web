@@ -532,9 +532,18 @@
                     </div>
 
                     <div class="admin-attribute-schema-item admin-attribute-schema-item-input">
-                        <select class="input" name="datatype" id="edit-plant-attribute-datatype" onchange="window.vue.selectDataTypeInputField(this, document.querySelector('#field-custom-edit-attribute-content'));" required>
+                        <select class="input" name="datatype" onchange="window.vue.toggleOptionsSelector(this);" required>
                             @foreach (CustPlantAttrModel::$data_types as $datatype)
                                 <option value="{{ $datatype }}" {{ ($global_attribute->get('datatype') === $datatype) ? 'selected' : '' }}>{{ __('app.custom_attribute_datatype_' . $datatype) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="admin-attribute-schema-item admin-attribute-schema-item-input admin-options-selector" style="{{ (in_array($global_attribute->get('datatype'), ['select', 'multiselect'])) ? '' : 'display: none;' }}">
+                        <select class="input" name="options_id">
+                            <option value="">- {{ __('app.select_options') }} -</option>
+                            @foreach ($option_sets as $option_set)
+                                <option value="{{ $option_set->get('id') }}" {{ ($global_attribute->get('options_id') == $option_set->get('id')) ? 'selected' : '' }}>{{ $option_set->get('name') }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -555,6 +564,41 @@
     <div class="admin-attribute-schema-actions">
         <span><a class="button is-info" href="javascript:void(0);" onclick="window.vue.bShowCreateNewAttributeSchema = true;">{{ __('app.add_custom_attribute') }}</a></span>
         <span><a class="button is-success button-margin-left" href="javascript:void(0);" onclick="this.innerHTML = '<i class=\'fas fa-spinner fa-spin\'></i>'; window.vue.saveAllAttributes('.admin-attribute-schema-list');">{{ __('app.save_all') }}</a></span>
+    </div>
+
+    <hr/>
+
+    <p>{{ __('app.option_sets_hint') }}</p>
+
+    <div class="admin-option-sets-list">
+        @foreach ($option_sets as $option_set)
+            <div class="admin-option-set">
+                <form method="POST" action="{{ url('/admin/attribute/options/edit') }}">
+                    @csrf
+
+                    <input type="hidden" name="id" value="{{ $option_set->get('id') }}"/>
+
+                    <div class="admin-option-set-item">#{{ $option_set->get('id') }}</div>
+
+                    <div class="admin-option-set-item admin-option-set-item-input">
+                        <input type="text" class="input" name="name" value="{{ $option_set->get('name') }}" placeholder="{{ __('app.option_set_name') }}"/>
+                    </div>
+
+                    <div class="admin-option-set-item admin-option-set-item-input admin-option-set-item-options">
+                        <input type="text" class="input" name="options" value="{{ implode(', ', json_decode($option_set->get('options'), true) ?: []) }}" placeholder="{{ __('app.option_set_values') }}"/>
+                    </div>
+
+                    <div class="admin-option-set-actions">
+                        <span class="admin-option-set-action-item"><input type="submit" class="button is-success" value="{{ __('app.update') }}"/></span>
+                        <span class="admin-option-set-action-item"><a class="button is-danger" href="javascript:void(0);" onclick="if (confirm('{{ __('app.confirm_remove_option_set') }}')) { location.href = '{{ url('/admin/attribute/options/remove?id=' . $option_set->get('id')) }}'; }">{{ __('app.remove') }}</a></span> 
+                    </div>
+                </form>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="admin-option-set-actions">
+        <span><a class="button is-info" href="javascript:void(0);" onclick="window.vue.bShowCreateNewOptionSet = true;">{{ __('app.add_option_set') }}</a></span>
     </div>
 
     <hr/>

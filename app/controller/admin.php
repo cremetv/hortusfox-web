@@ -56,6 +56,7 @@ class AdminController extends BaseController {
 
 		$global_attributes = CustAttrSchemaModel::getAll(false);
 		$plant_attributes = PlantDefAttrModel::getAll();
+		$option_sets = CustAttrOptionsModel::getAll();
 
 		$bulk_cmds = CustBulkCmdModel::getCmdList();
 		
@@ -71,6 +72,7 @@ class AdminController extends BaseController {
 			'current_timezone' => $current_timezone,
 			'global_attributes' => $global_attributes,
 			'plant_attributes' => $plant_attributes,
+			'option_sets' => $option_sets,
 			'bulk_cmds' => $bulk_cmds,
 			'new_version' => $new_version,
 			'current_version' => $current_version
@@ -390,8 +392,14 @@ class AdminController extends BaseController {
 		try {
 			$label = $request->params()->query('label');
 			$datatype = $request->params()->query('datatype');
+			$options_id = $request->params()->query('options_id', null);
 			
-			CustAttrSchemaModel::addSchema($label, $datatype);
+			// Convert empty string to null
+			if ($options_id === '' || $options_id === '0') {
+				$options_id = null;
+			}
+			
+			CustAttrSchemaModel::addSchema($label, $datatype, $options_id);
 
 			FlashMessage::setMsg('success', __('app.attribute_schema_added_successfully'));
 
@@ -415,8 +423,14 @@ class AdminController extends BaseController {
 			$label = $request->params()->query('label');
 			$datatype = $request->params()->query('datatype');
 			$active = (bool)$request->params()->query('active', 0);
+			$options_id = $request->params()->query('options_id', null);
 			
-			CustAttrSchemaModel::editSchema($id, $label, $datatype, $active);
+			// Convert empty string to null
+			if ($options_id === '' || $options_id === '0') {
+				$options_id = null;
+			}
+			
+			CustAttrSchemaModel::editSchema($id, $label, $datatype, $active, $options_id);
 
 			FlashMessage::setMsg('success', __('app.attribute_schema_edited_successfully'));
 
@@ -441,6 +455,83 @@ class AdminController extends BaseController {
 			CustAttrSchemaModel::removeSchema($id);
 
 			FlashMessage::setMsg('success', __('app.attribute_schema_removed_successfully'));
+
+			return redirect('/admin?tab=attributes');
+		} catch (\Exception $e) {
+			FlashMessage::setMsg('error', $e->getMessage());
+			return redirect('/admin?tab=attributes');
+		}
+	}
+
+	/**
+	 * Handles URL: /admin/attribute/options/add
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\RedirectHandler
+	 */
+	public function add_attribute_options($request)
+	{
+		try {
+			$name = $request->params()->query('name');
+			$options = $request->params()->query('options');
+			
+			// Parse options from comma-separated string to array
+			$optionsArray = array_map('trim', explode(',', $options));
+			$optionsArray = array_filter($optionsArray); // Remove empty values
+			
+			CustAttrOptionsModel::addOptionSet($name, $optionsArray);
+
+			FlashMessage::setMsg('success', __('app.option_set_added_successfully'));
+
+			return redirect('/admin?tab=attributes');
+		} catch (\Exception $e) {
+			FlashMessage::setMsg('error', $e->getMessage());
+			return redirect('/admin?tab=attributes');
+		}
+	}
+
+	/**
+	 * Handles URL: /admin/attribute/options/edit
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\RedirectHandler
+	 */
+	public function edit_attribute_options($request)
+	{
+		try {
+			$id = $request->params()->query('id');
+			$name = $request->params()->query('name');
+			$options = $request->params()->query('options');
+			
+			// Parse options from comma-separated string to array
+			$optionsArray = array_map('trim', explode(',', $options));
+			$optionsArray = array_filter($optionsArray); // Remove empty values
+			
+			CustAttrOptionsModel::editOptionSet($id, $name, $optionsArray);
+
+			FlashMessage::setMsg('success', __('app.option_set_edited_successfully'));
+
+			return redirect('/admin?tab=attributes');
+		} catch (\Exception $e) {
+			FlashMessage::setMsg('error', $e->getMessage());
+			return redirect('/admin?tab=attributes');
+		}
+	}
+
+	/**
+	 * Handles URL: /admin/attribute/options/remove
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\RedirectHandler
+	 */
+	public function remove_attribute_options($request)
+	{
+		try {
+			$id = $request->params()->query('id');
+			
+			CustAttrOptionsModel::removeOptionSet($id);
+
+			FlashMessage::setMsg('success', __('app.option_set_removed_successfully'));
 
 			return redirect('/admin?tab=attributes');
 		} catch (\Exception $e) {

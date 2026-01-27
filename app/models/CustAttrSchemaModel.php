@@ -26,18 +26,24 @@ class CustAttrSchemaModel extends \Asatru\Database\Model {
     /**
      * @param $label
      * @param $datatype
+     * @param $options_id
      * @return void
      * @throws \Exception
      */
-    public static function addSchema($label, $datatype)
+    public static function addSchema($label, $datatype, $options_id = null)
     {
         try {
             if (static::schemaExists($label)) {
                 throw new \Exception(__('app.schema_attribute_already_exists'));
             }
 
-            static::raw('INSERT INTO `@THIS` (label, datatype, active) VALUES(?, ?, 1)', [
-                $label, $datatype
+            // Validate that select/multiselect types have an options_id
+            if (in_array($datatype, ['select', 'multiselect']) && empty($options_id)) {
+                throw new \Exception(__('app.options_required_for_select'));
+            }
+
+            static::raw('INSERT INTO `@THIS` (label, datatype, options_id, active) VALUES(?, ?, ?, 1)', [
+                $label, $datatype, $options_id
             ]);
         } catch (\Exception $e) {
             throw $e;
@@ -49,23 +55,51 @@ class CustAttrSchemaModel extends \Asatru\Database\Model {
      * @param $label
      * @param $datatype
      * @param $active
+     * @param $options_id
      * @return void
      * @throws \Exception
      */
-    public static function editSchema($id, $label, $datatype, $active)
+    public static function editSchema($id, $label, $datatype, $active, $options_id = null)
     {
         try {
-            if (static::schemaExists($label)) {
+            $existing = static::raw('SELECT * FROM `@THIS` WHERE label = ? AND id != ?', [$label, $id])->first();
+            if ($existing) {
                 throw new \Exception(__('app.schema_attribute_already_exists'));
+            }
+
+            // Validate that select/multiselect types have an options_id
+            if (in_array($datatype, ['select', 'multiselect']) && empty($options_id)) {
+                throw new \Exception(__('app.options_required_for_select'));
             }
 
             $item = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();
 
-            static::raw('UPDATE `@THIS` SET label = ?, datatype = ?, active = ? WHERE id = ?', [
-                $label, $datatype, $active, $id
+            static::raw('UPDATE `@THIS` SET label = ?, datatype = ?, options_id = ?, active = ? WHERE id = ?', [
+                $label, $datatype, $options_id, $active, $id
             ]);
 
             CustPlantAttrModel::removeDataTypeAll($item->get('label'), $item->get('datatype'));
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * Get option set for a schema
+     * 
+     * @param $id
+     * @return mixed
+     * @throws \Exception
+     */
+    public static function getOptionsForSchema($id)
+    {
+        try {
+            $schema = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();
+            if (!$schema || !$schema->get('options_id')) {
+                return null;
+            }
+
+            return CustAttrOptionsModel::getById($schema->get('options_id'));
         } catch (\Exception $e) {
             throw $e;
         }

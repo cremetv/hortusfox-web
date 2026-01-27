@@ -9,6 +9,23 @@ class UpgradeModule {
     /**
      * @return void
      */
+    private static function upgradeTo5dot8()
+    {
+        // Create CustAttrOptionsModel table for multiselect options
+        CustAttrOptionsModel::raw('CREATE TABLE IF NOT EXISTS `@THIS` (
+            id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(255) NOT NULL,
+            options TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )');
+
+        // Add options_id column to CustAttrSchemaModel for linking to option sets
+        CustAttrSchemaModel::raw('ALTER TABLE `@THIS` ADD COLUMN IF NOT EXISTS options_id INT NULL');
+    }
+
+    /**
+     * @return void
+     */
     private static function upgradeTo5dot7()
     {
     }

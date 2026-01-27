@@ -685,8 +685,17 @@ class PlantsController extends BaseController {
 			$plant = $request->params()->query('plant', null);
 			$label = $request->params()->query('label', null);
 			$datatype = $request->params()->query('datatype', null);
-			$content = $request->params()->query('content', null);
 			$anchor = $request->params()->query('anchor', '');
+			
+			// Handle multiselect content (array of values)
+			if ($datatype === 'multiselect') {
+				$content = $_POST['content'] ?? [];
+				if (!is_array($content)) {
+					$content = [$content];
+				}
+			} else {
+				$content = $request->params()->query('content', null);
+			}
 			
 			CustPlantAttrModel::editAttribute($id, $plant, $label, $datatype, $content);
 	
@@ -712,6 +721,31 @@ class PlantsController extends BaseController {
 	
 			return json([
 				'code' => 200
+			]);
+		} catch (\Exception $e) {
+			return json([
+				'code' => 500,
+				'msg' => $e->getMessage()
+			]);
+		}
+	}
+
+	/**
+	 * Handles URL: /api/attribute/options/{id}
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function get_attribute_options($request)
+	{
+		try {
+			$id = $request->arg('id');
+	
+			$options = CustAttrOptionsModel::getOptionsArray($id);
+	
+			return json([
+				'code' => 200,
+				'options' => $options
 			]);
 		} catch (\Exception $e) {
 			return json([

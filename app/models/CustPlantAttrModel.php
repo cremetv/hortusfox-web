@@ -11,7 +11,9 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
         'int',
         'double',
         'string',
-        'datetime'
+        'datetime',
+        'select',
+        'multiselect'
     ];
 
     /**
@@ -35,6 +37,17 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
                 $entry->datatype = $item->get('datatype');
                 $entry->content = static::interpretContent($item->get('content'), $item->get('datatype'));
                 $entry->global = UtilsModule::in_array_stdclass($item->get('label'), $globals, 'label');
+                
+                // Get options_id from schema if this is a global attribute
+                $entry->options_id = null;
+                if ($entry->global && is_array($globals)) {
+                    foreach ($globals as $global) {
+                        if ($global['label'] === $entry->label) {
+                            $entry->options_id = $global['options_id'] ?? null;
+                            break;
+                        }
+                    }
+                }
 
                 $result[] = $entry;
             }
@@ -49,6 +62,7 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
                         $entry->datatype = $global['datatype'];
                         $entry->content = null;
                         $entry->global = true;
+                        $entry->options_id = $global['options_id'] ?? null;
 
                         $result[] = $entry;
                     }
@@ -84,12 +98,44 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
                 return (string)$content;
             } else if ($datatype === 'datetime') {
                 return date('Y-m-d', strtotime((string)$content));
+            } else if ($datatype === 'select') {
+                // Single selection - store as string
+                return (string)$content;
+            } else if ($datatype === 'multiselect') {
+                // Multiple selection - store as JSON array
+                if (is_array($content)) {
+                    return json_encode($content);
+                } else if (is_string($content)) {
+                    // Check if it's already valid JSON
+                    $decoded = json_decode($content, true);
+                    if (is_array($decoded)) {
+                        return $content; // Already valid JSON
+                    }
+                    return json_encode([$content]); // Wrap single value in array
+                }
+                return json_encode([]);
             } else {
                 return null;
             }
         } catch (\Exception $e) {
             throw $e;
         }
+    }
+
+    /**
+     * Get multiselect content as array
+     * 
+     * @param $content
+     * @return array
+     */
+    public static function getMultiselectAsArray($content)
+    {
+        if (empty($content)) {
+            return [];
+        }
+        
+        $decoded = json_decode($content, true);
+        return is_array($decoded) ? $decoded : [];
     }
 
     /**
@@ -111,12 +157,16 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
                 }
             }
 
+            $processedContent = static::interpretContent($content, $datatype);
+            
             static::raw('INSERT INTO `@THIS` (plant, label, datatype, content) VALUES(?, ?, ?, ?)', [
-                $plant, $label, $datatype, static::interpretContent($content, $datatype)
+                $plant, $label, $datatype, $processedContent
             ]);
 
             if (!$api) {
-                LogModel::addLog($user->get('id'), $plant, '[add] ' . $label . ' (' . $datatype . ')', $content, url('/plants/details/' . $plant));
+                // Convert array content to string for logging
+                $logContent = is_array($content) ? implode(', ', $content) : $content;
+                LogModel::addLog($user->get('id'), $plant, '[add] ' . $label . ' (' . $datatype . ')', $logContent, url('/plants/details/' . $plant));
             }
 
             $new_entry = static::raw('SELECT * FROM `@THIS` ORDER BY id DESC LIMIT 1')->first();
@@ -150,14 +200,19 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
             $exists = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();
             if (!$exists) {
                 $id = static::addAttribute($plant, $label, $datatype, $content);
+                return; // addAttribute already handles the insert and logging
             }
             
+            $processedContent = static::interpretContent($content, $datatype);
+            
             static::raw('UPDATE `@THIS` SET label = ?, datatype = ?, content = ? WHERE id = ?', [
-                $label, $datatype, static::interpretContent($content, $datatype), $id
+                $label, $datatype, $processedContent, $id
             ]);
 
             if (!$api) {
-                LogModel::addLog($user->get('id'), $plant, '[edit] ' . $label . ' (' . $datatype . ')', $content, url('/plants/details/' . $plant));
+                // Convert array content to string for logging
+                $logContent = is_array($content) ? implode(', ', $content) : $content;
+                LogModel::addLog($user->get('id'), $plant, '[edit] ' . $label . ' (' . $datatype . ')', $logContent, url('/plants/details/' . $plant));
             }
         } catch (\Exception $e) {
             throw $e;

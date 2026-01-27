@@ -1,48 +1,137 @@
 <?php
 
 /**
- * Class CustAttrSchemaModel_Migration
- */
-class CustAttrSchemaModel_Migration {
-    private $database = null;
-    private $connection = null;
-
+ * Class CustAttrSchemaModel
+ * 
+ * Manages global custom plant attribute schemas
+ */ 
+class CustAttrSchemaModel extends \Asatru\Database\Model {
     /**
-     * Store the PDO connection handle
-     * 
-     * @param \PDO $pdo The PDO connection handle
-     * @return void
+     * @return mixed
+     * @throws \Exception
      */
-    public function __construct($pdo)
+    public static function getAll($filter_active = true)
     {
-        $this->connection = $pdo;
+        try {
+            if ($filter_active) {
+                return static::raw('SELECT * FROM `@THIS` WHERE active = 1');
+            } else {
+                return static::raw('SELECT * FROM `@THIS`');
+            }
+        } catch (\Exception $e) {
+            throw $e;
+        }
     }
 
     /**
-     * Called when the table shall be created or modified
-     * 
+     * @param $label
+     * @param $datatype
+     * @param $options_id
      * @return void
+     * @throws \Exception
      */
-    public function up()
+    public static function addSchema($label, $datatype, $options_id = null)
     {
-        $this->database = new Asatru\Database\Migration('CustAttrSchemaModel', $this->connection);
-        $this->database->drop();
-        $this->database->add('id INT NOT NULL AUTO_INCREMENT PRIMARY KEY');
-        $this->database->add('label VARCHAR(512) NOT NULL');
-        $this->database->add('datatype VARCHAR(512) NOT NULL');
-        $this->database->add('active BOOLEAN NOT NULL DEFAULT 1');
-        $this->database->add('created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP');
-        $this->database->create();
+        try {
+            if (static::schemaExists($label)) {
+                throw new \Exception(__('app.schema_attribute_already_exists'));
+            }
+
+            // Validate that select/multiselect types have an options_id
+            if (in_array($datatype, ['select', 'multiselect']) && empty($options_id)) {
+                throw new \Exception(__('app.options_required_for_select'));
+            }
+
+            static::raw('INSERT INTO `@THIS` (label, datatype, options_id, active) VALUES(?, ?, ?, 1)', [
+                $label, $datatype, $options_id
+            ]);
+        } catch (\Exception $e) {
+            throw $e;
+        }
     }
 
     /**
-     * Called when the table shall be dropped
-     * 
+     * @param $id
+     * @param $label
+     * @param $datatype
+     * @param $active
+     * @param $options_id
      * @return void
+     * @throws \Exception
      */
-    public function down()
+    public static function editSchema($id, $label, $datatype, $active, $options_id = null)
     {
-        if ($this->database)
-            $this->database->drop();
+        try {
+            $existing = static::raw('SELECT * FROM `@THIS` WHERE label = ? AND id != ?', [$label, $id])->first();
+            if ($existing) {
+                throw new \Exception(__('app.schema_attribute_already_exists'));
+            }
+
+            // Validate that select/multiselect types have an options_id
+            if (in_array($datatype, ['select', 'multiselect']) && empty($options_id)) {
+                throw new \Exception(__('app.options_required_for_select'));
+            }
+
+            $item = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();
+
+            static::raw('UPDATE `@THIS` SET label = ?, datatype = ?, options_id = ?, active = ? WHERE id = ?', [
+                $label, $datatype, $options_id, $active, $id
+            ]);
+
+            CustPlantAttrModel::removeDataTypeAll($item->get('label'), $item->get('datatype'));
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * Get option set for a schema
+     * 
+     * @param $id
+     * @return mixed
+     * @throws \Exception
+     */
+    public static function getOptionsForSchema($id)
+    {
+        try {
+            $schema = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();
+            if (!$schema || !$schema->get('options_id')) {
+                return null;
+            }
+
+            return CustAttrOptionsModel::getById($schema->get('options_id'));
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * @param $label
+     * @return bool
+     * @throws \Exception
+     */
+    public static function schemaExists($label)
+    {
+        try {
+            $count = static::raw('SELECT COUNT(*) AS count FROM `@THIS` WHERE label = ? LIMIT 1', [$label])->first()->get('count');
+            
+            return $count > 0;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * @param $id
+     * @return void
+     * @throws \Exception
+     */
+    public static function removeSchema($id)
+    {
+        try {
+            static::raw('DELETE FROM `@THIS` WHERE id = ?', [$id]);
+        } catch (\Exception $e) {
+            throw $e;
+        }
     }
 }
